@@ -1,0 +1,125 @@
+/* ============ AUTH PAGE (LOGIN + REGISTER) ============ */
+#loginPage{
+  position:fixed;inset:0;z-index:250;
+  background:radial-gradient(circle at 15% 8%, #0f6a50 0%, #04261c 52%, #021812 100%);
+  display:flex;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 24px);
+  overflow-y:auto;
+}
+#loginPage.hidden{display:none}
+#loginPage .orb1{position:fixed;width:280px;height:280px;border-radius:50%;background:rgba(244,42,65,.32);top:-110px;right:-90px;filter:blur(14px);pointer-events:none}
+#loginPage .orb2{position:fixed;width:240px;height:240px;border-radius:50%;background:rgba(184,242,216,.12);bottom:-100px;left:-80px;filter:blur(14px);pointer-events:none}
+#loginPage .orb3{position:fixed;width:120px;height:120px;border-radius:50%;background:rgba(245,196,81,.16);top:38%;left:-50px;filter:blur(10px);pointer-events:none}
+.auth-back{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;z-index:3;
+  width:42px;height:42px;border-radius:14px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(184,242,216,.3);
+  color:#dff5ea;display:flex;align-items:center;justify-content:center;font-size:16px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.auth-back:active{transform:scale(.93)}
+.login-card{
+  position:relative;z-index:1;width:100%;max-width:400px;margin:auto;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(184,242,216,.28);
+  border-radius:32px;padding:30px 20px 22px;color:#fff;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.12);
+  text-align:center;margin-top:52px;
+  animation:popIn .35s cubic-bezier(.2,.9,.3,1.3);
+}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.lg-logo{
+  width:80px;height:80px;border-radius:26px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#f42a41,#ff6b7f);
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+  margin:-62px auto 14px;box-shadow:0 16px 32px -8px rgba(244,42,65,.75), inset 0 2px 6px rgba(255,255,255,.4);
+  border:3px solid rgba(255,255,255,.18);
+}
+.lg-logo img{width:100%;height:100%;object-fit:contain;background:#000;padding:4px}
+.login-card h2{font-family:'Baloo Da 2';font-weight:800;font-size:24px;letter-spacing:.03em}
+.login-card p.sub{font-size:12.5px;color:#b8f2d8;margin-top:2px;margin-bottom:16px;line-height:1.5}
+
+/* tabs */
+.auth-tabs{position:relative;display:flex;padding:4px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(184,242,216,.18);margin-bottom:6px}
+.auth-tabs .slide{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:14px;background:linear-gradient(135deg,#b8f2d8,#7de3b5);box-shadow:0 8px 18px -8px rgba(184,242,216,.7);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+.auth-tabs.reg .slide{transform:translateX(100%)}
+.auth-tabs button{position:relative;z-index:1;flex:1;padding:11px 0;font-weight:800;font-size:13px;letter-spacing:.05em;color:#b8f2d8;transition:color .25s}
+.auth-tabs button.on{color:#04261c}
+
+.login-card label{display:block;text-align:left;font-size:11px;font-weight:700;color:#b8f2d8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;margin-top:12px}
+.fld{position:relative}
+.fld i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:rgba(184,242,216,.7);font-size:14px;pointer-events:none}
+.fld .eye{left:auto;right:12px;pointer-events:auto;padding:8px}
+.login-card .login-inp{
+  width:100%;background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(184,242,216,.32);
+  border-radius:16px;padding:14px 16px 14px 42px;color:#fff;
+  font-size:15.5px;font-weight:700;
+}
+.login-card .login-inp.plain{padding-left:16px}
+.login-card .login-inp::placeholder{color:rgba(184,242,216,.5);font-weight:500}
+.login-card .login-inp:focus{outline:none;border-color:#b8f2d8;background:rgba(255,255,255,.13)}
+.login-card .login-btn{
+  margin-top:18px;width:100%;
+  background:linear-gradient(135deg,#b8f2d8,#7de3b5);
+  color:#04261c;font-weight:800;padding:15px;border-radius:16px;
+  font-size:14px;text-transform:uppercase;letter-spacing:.08em;
+  box-shadow:0 12px 26px -8px rgba(184,242,216,.55);
+  transition:all .15s;
+}
+.login-card .login-btn.red{background:linear-gradient(135deg,#f42a41,#ff5c70);color:#fff;box-shadow:0 12px 26px -8px rgba(244,42,65,.6)}
+.login-card .login-btn:active{transform:scale(.97)}
+.login-card .login-btn:disabled{opacity:.55}
+.login-card .login-note{font-size:11px;color:rgba(184,242,216,.7);text-align:center;margin-top:14px;line-height:1.6}
+.switch-link{margin-top:12px;font-size:12.5px;color:#b8f2d8}
+.switch-link b{color:#fff;text-decoration:underline;cursor:pointer}
+
+/* register payment box */
+.reg-pay{margin-top:16px;text-align:left;border-radius:22px;padding:14px;background:rgba(0,0,0,.25);border:1px dashed rgba(184,242,216,.4)}
+.reg-pay .ttl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#fff}
+.reg-pay .ttl i{color:var(--gold)}
+.reg-fee{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.35)}
+.reg-fee span{font-size:12px;color:#fde9b0;font-weight:600}
+.reg-fee b{font-family:'Baloo Da 2';font-size:22px;color:var(--gold)}
+.reg-methods{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.reg-m{flex:1;min-width:110px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;border:1.5px solid rgba(184,242,216,.25);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:13px;text-align:left}
+.reg-m.on{border-color:#b8f2d8;background:rgba(184,242,216,.16);box-shadow:0 6px 16px -8px rgba(184,242,216,.6)}
+.reg-m .mlogo{width:34px;height:34px;border-radius:10px;font-size:15px;flex-shrink:0}
+.reg-num{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border-radius:18px;color:#fff;position:relative;overflow:hidden}
+.reg-num .big-logo{width:54px;height:54px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Baloo Da 2';font-weight:800;font-size:24px;flex-shrink:0;box-shadow:0 8px 16px -6px rgba(0,0,0,.4)}
+.reg-num .big-logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+.reg-num .nm{font-size:11px;opacity:.85;font-weight:600}
+.reg-num .no{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-family:'Baloo Da 2';font-size:20px;font-weight:800;letter-spacing:.04em;line-height:1.2;word-break:break-all}
+.reg-num .cp{margin-left:auto;background:rgba(255,255,255,.95);color:#04261c;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+.reg-note{font-size:11.5px;color:#cfeee0;margin-top:8px;line-height:1.6}
+.reg-steps{font-size:11.5px;color:#b8f2d8;margin-top:10px;line-height:1.8}
+.reg-steps b{color:#fff}
+.reg-closed{margin-top:18px;padding:26px 16px;border-radius:22px;background:rgba(244,42,65,.12);border:1px solid rgba(244,42,65,.4)}
+.reg-closed .ic{width:62px;height:62px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#f42a41,#ff6b7f);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 12px 26px -8px rgba(244,42,65,.7)}
+.reg-closed h4{font-family:'Baloo Da 2';font-weight:800;font-size:18px}
+.reg-closed p{font-size:12.5px;color:#ffc9d1;margin-top:6px;line-height:1.7}
+
+/* Profile login CTA */
+.profile-cta{
+  background:linear-gradient(135deg,#04261c 0%,#0d5b45 100%);
+  border-radius:24px;padding:20px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 14px 26px -12px rgba(4,38,28,.6);
+}
+.profile-cta::before{content:'';position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(244,42,65,.35);top:-50px;right:-40px;filter:blur(6px)}
+.profile-cta .cta-btn{
+  margin-top:14px;width:100%;background:linear-gradient(135deg,#b8f2d8,#7de3b5);
+  color:#04261c;font-weight:800;padding:14px;border-radius:16px;
+  font-size:14px;text-transform:uppercase;letter-spacing:.08em;
+  box-shadow:0 12px 24px -8px rgba(184,242,216,.5);
+}
+.profile-cta .cta-btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(184,242,216,.35);box-shadow:none;margin-top:8px}
+.profile-cta .cta-btn:active{transform:scale(.97)}
+
+/* Banned Screen */
+.banned-wrap{min-height:100vh;background:radial-gradient(circle at 20% 10%, #4c0519 0%, #1c0a0a 55%, #0a0505 100%);display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.banned-card{position:relative;z-index:1;width:100%;max-width:400px;background:rgba(255,255,255,.06);backdrop-filter:blur(18px);border:1px solid rgba(244,42,65,.35);border-radius:28px;padding:30px 24px;color:#fff;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.banned-card .icon{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#f42a41,#ff6b7f);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 16px;box-shadow:0 14px 30px -8px rgba(244,42,65,.7)}
+.banned-card h2{font-family:'Baloo Da 2';font-weight:800;font-size:22px;color:#ffb4bf;margin-bottom:8px}
+.banned-card p{font-size:13.5px;color:#fca5a5;line-height:1.7}
+.banned-card .btn-logout{margin-top:18px;background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff;font-weight:800;padding:12px 22px;border-radius:14px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}

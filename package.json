@@ -1,0 +1,7 @@
+{
+  "name": "info-uddokta",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
