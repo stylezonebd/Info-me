@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#04261c">
+<title>Info-Uddokta</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="auth.css">
+<link rel="stylesheet" href="modals.css">
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+
+<!-- ================= AUTH PAGE (LOGIN + REGISTER) ================= -->
+<div id="loginPage" class="hidden">
+  <span class="orb1"></span><span class="orb2"></span><span class="orb3"></span>
+  <button class="auth-back" onclick="hideLoginPage()" aria-label="ফিরে যান"><i class="fa-solid fa-arrow-left"></i></button>
+
+  <div class="login-card">
+    <div class="lg-logo" id="loginLogoWrap"><img src="logo.svg" alt="App Logo" onerror="this.onerror=null;this.src=DEFAULT_LOGO"></div>
+    <h2 id="loginWelcomeTitle">Welcome Back</h2>
+    <span id="loginBrandName">INFO-UDDOKTA</span>
+    <p class="sub" id="authSub">আপনার অ্যাকাউন্টে প্রবেশ করতে Login..!</p>
+
+    <div class="auth-tabs" id="authTabs">
+      <span class="slide"></span>
+      <button id="tabLoginBtn" class="on" onclick="setAuthTab('login')">লগইন</button>
+      <button id="tabRegBtn" onclick="setAuthTab('register')">নতুন একাউন্ট</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <label>মোবাইল নাম্বার</label>
+      <div class="fld"><i class="fa-solid fa-phone"></i><input id="loginPhoneInput" class="login-inp" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="off"></div>
+      <label>পাসওয়ার্ড</label>
+      <div class="fld"><i class="fa-solid fa-lock"></i><input id="loginPassInput" class="login-inp" type="password" placeholder="আপনার পাসওয়ার্ড" autocomplete="off"><i class="fa-solid fa-eye eye" onclick="togglePass('loginPassInput',this)"></i></div>
+      <button onclick="doLogin()" class="login-btn" id="loginBtn">Login..! <i class="fa-solid fa-arrow-right ml-1"></i></button>
+      <p class="switch-link">Don't Have An Account...<b onclick="setAuthTab('register')">Open A New Account</b></p>
+      <p class="login-note">HACKING BOT BANGLADESH </p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="regForm" class="hidden">
+      <div id="regClosedBox" class="reg-closed hidden">
+        <div class="ic"><i class="fa-solid fa-user-lock"></i></div>
+        <h4>নতুন একাউন্ট বন্ধ আছে</h4>
+        <p id="regClosedText">এই মুহূর্তে নতুন একাউন্ট তৈরি বন্ধ আছে। আপনার আগের একাউন্ট থাকলে Login..!, অথবা সাপোর্টে যোগাযোগ করুন।</p>
+      </div>
+
+      <div id="regOpenBox">
+        <div class="reg-sec">
+          <div class="reg-sh"><span class="n">১</span><b>আপনার তথ্য</b></div>
+          <label>আপনার নাম</label>
+          <div class="fld"><i class="fa-solid fa-user"></i><input id="regName" class="login-inp" type="text" placeholder="পুরো নাম লিখুন" autocomplete="off"></div>
+          <label>মোবাইল নাম্বার</label>
+          <div class="fld"><i class="fa-solid fa-phone"></i><input id="regPhone" class="login-inp" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="off"></div>
+          <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+          <div class="fld"><i class="fa-solid fa-lock"></i><input id="regPass" class="login-inp" type="password" placeholder="নতুন পাসওয়ার্ড দিন" autocomplete="off"><i class="fa-solid fa-eye eye" onclick="togglePass('regPass',this)"></i></div>
+        </div>
+
+        <div id="regPayBox" class="reg-pay hidden">
+          <div class="reg-sh"><span class="n">২</span><b>একাউন্ট খোলার পেমেন্ট</b></div>
+          <div class="reg-fee"><span>এই নাম্বারে পাঠাতে হবে</span><b><span class="tk">টাকা</span><span id="regFee">0</span></b></div>
+          <div class="reg-methods" id="regMethods"></div>
+          <div id="regNum"></div>
+          <p class="reg-note" id="regNote"></p>
+          <ol class="rs">
+            <li><span>১</span><div>উপরের নাম্বারে <b>Send Money</b> করুন</div></li>
+            <li><span>২</span><div>নিচে আপনার নাম্বার, <b>TrxID</b> ও টাকার পরিমাণ দিন</div></li>
+            <li><span>৩</span><div><b>একাউন্ট তৈরি করুন</b> বাটনে চাপ দিন</div></li>
+          </ol>
+          <label>পেমেন্ট পাঠানোর মোবাইল নাম্বার</label>
+          <div class="fld"><i class="fa-solid fa-mobile-screen"></i><input id="regSender" class="login-inp" type="tel" inputmode="numeric" placeholder="যে নাম্বার থেকে Send Money করেছেন" autocomplete="off"></div>
+          <label>Transaction ID (TrxID)</label>
+          <div class="fld"><i class="fa-solid fa-hashtag"></i><input id="regTrx" class="login-inp" type="text" placeholder="পেমেন্টের Transaction ID লিখুন" style="text-transform:uppercase" autocomplete="off"></div>
+          <label>কত টাকা পাঠিয়েছেন?</label>
+          <div class="fld"><i class="fa-solid fa-bangladeshi-taka-sign"></i><input id="regAmount" class="login-inp" type="number" min="1" inputmode="numeric" placeholder="টাকার পরিমাণ লিখুন"></div>
+          <div class="reg-wait"><i class="fa-solid fa-clock"></i><div>আপনার ট্রানজেকশন আইডি সঠিক হলে <b>অ্যাডমিন যাচাই করে ৭-৮ ঘণ্টার মধ্যে</b> আপনার অ্যাকাউন্ট চালু করবেন। চালু হওয়ার পর এই নাম্বারে লগইন করতে পারবেন।</div></div>
+        </div>
+
+        <button onclick="doRegister()" class="login-btn red" id="regBtn"><i class="fa-solid fa-user-plus mr-1"></i> একাউন্ট তৈরি করুন</button>
+        <p class="switch-link">আগে থেকেই একাউন্ট আছে? <b onclick="setAuthTab('login')">Login..!</b></p>
+        <p class="login-note">⚠️ ভুল বা নকল ট্রানজেকশন আইডি দিলে একাউন্ট ব্যান হতে পারে।</p>
+      </div>
+    </div>
+
+    <div id="regDone" class="hidden">
+      <div class="ok-ic"><i class="fa-solid fa-hourglass-half"></i></div>
+      <h3>রেজিস্ট্রেশন জমা হয়েছে</h3>
+      <p class="msg">আপনার ট্রানজেকশন আইডি সঠিক হলে <b>৭-৮ ঘণ্টার মধ্যে অ্যাডমিন</b> আপনার অ্যাকাউন্ট চালু করবেন। অ্যাকাউন্ট চালু হলে নিচের নাম্বার ও পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p>
+      <div class="sum" id="rdSum"></div>
+      <ol class="rs" style="margin-top:14px">
+        <li class="done"><span><i class="fa-solid fa-check"></i></span><div>পেমেন্টের তথ্য জমা হয়েছে</div></li>
+        <li><span>২</span><div>অ্যাডমিন <b>TrxID ও সব তথ্য যাচাই</b> করছেন</div></li>
+        <li><span>৩</span><div>অ্যাডমিন অ্যাকাউন্ট <b>চালু</b> করলে Login..!</div></li>
+      </ol>
+      <button onclick="setAuthTab('login')" class="login-btn"><i class="fa-solid fa-arrow-left mr-1"></i> লগইন পেজে যান</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= STICKY GLASS HEADER ================= -->
+<div id="stickyHeader">
+  <button class="icon-btn" onclick="openDrawer()" aria-label="মেনু"><i class="fa-solid fa-bars"></i></button>
+  <img id="stickyLogo" class="logo-img" alt="">
+  <label class="hd-search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="সার্ভিস খুঁজুন..." autocomplete="off"></label>
+  <span id="stickyName" class="sr-only">INFO-UDDOKTA</span>
+</div>
+
+<!-- ================= BANNED ================= -->
+<div id="bannedScreen" class="hidden banned-wrap">
+  <div class="banned-card">
+    <div class="icon"><i class="fa-solid fa-ban"></i></div>
+    <h2>আপনার একাউন্ট ব্যান করা হয়েছে</h2>
+    <p>ভুল ট্রানজেকশন আইডি ২ বার দেওয়ার কারণে অথবা নিয়ম ভঙ্গের কারণে আপনার একাউন্ট পারমানামেন্টভাবে ব্যান করা হয়েছে।</p>
+    <button class="btn-logout" onclick="hardLogout()"><i class="fa-solid fa-right-from-bracket mr-2"></i>লগআউট</button>
+  </div>
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="appRoot">
+
+<header class="hero" id="heroHeader">
+  <div class="notice-card">
+    <div class="nc-ic"><i class="fa-solid fa-bullhorn"></i></div>
+    <div class="nc-body"><span class="nc-tag">Info Uddokta Bd</span><p id="noticeText">Our Service Is From 10 Am To 10 Pm..!</p></div>
+  </div>
+</header>
+
+<main>
+<section id="homeTab">
+  <div class="card wallet flex items-center justify-between px-4 py-3">
+    <div>
+      <p class="text-xs text-gray-500" id="walletLabel">Current Balance</p>
+      <p class="amt disp"><span class="tk">টাকা</span><span id="mainBalance">0.00</span></p>
+    </div>
+    <button onclick="openDeposit()" class="btn-sm btn-red"><i class="fa-solid fa-plus mr-1"></i>Add Money</button>
+  </div>
+
+  <div id="bannerBox" class="slider hidden">
+    <div class="slider-track" id="sliderTrack"></div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+
+  <div class="grid grid-cols-4 gap-2 px-3 mt-5">
+    <button class="qa" onclick="switchBottomTab('orders')"><i class="fa-solid fa-receipt"></i>My Orders</button>
+    <button class="qa noop" type="button"><i class="fa-solid fa-id-card"></i>Sign to NID</button>
+    <button class="qa noop" type="button"><i class="fa-solid fa-baby"></i>Birth Reg.</button>
+    <button class="qa" onclick="openDeposit()"><i class="fa-solid fa-credit-card"></i>Payment</button>
+  </div>
+
+  <div class="px-4 mt-6" id="servicesSection">
+    <h3 class="font-bold text-xl mb-3">SERVICE</h3>
+    <div id="hoursBar" class="hours-bar hidden"></div>
+    <div class="grid grid-cols-2 gap-3" id="servicesContainer"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  </div>
+
+  <div class="px-4 mt-6">
+    <div class="flex rounded-2xl overflow-hidden" style="background:var(--ink);color:#fff">
+      <div class="flex-1 p-4"><p class="text-xs text-green-200">মোট আবেদন</p><p class="disp text-3xl font-bold" id="totalOrders">0</p></div>
+      <div class="w-px bg-white/15 my-3"></div>
+      <div class="flex-1 p-4"><p class="text-xs text-green-200">প্রসেসিং</p><p class="disp text-3xl font-bold" style="color:var(--gold)" id="processingOrders">0</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ordersTabContent" class="hidden px-4 pt-5">
+  <h3 class="font-bold text-xl mb-3">My Orders</h3>
+  <div id="userOrdersList" class="space-y-3"><p class="text-gray-400 text-sm text-center py-6">লোড হচ্ছে...</p></div>
+</section>
+
+<section id="profileTabContent" class="hidden px-4 pt-5 space-y-4">
+  <div id="profileCta" class="profile-cta">
+    <div class="relative flex items-center gap-3">
+      <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:rgba(184,242,216,.15);color:var(--mint)">
+        <i class="fa-solid fa-user-shield text-2xl"></i>
+      </div>
+      <div class="min-w-0">
+        <h4 class="font-bold text-xl">LOGIN NOW</h4>
+        <p class="text-xs text-green-200 mt-0.5">লগইন করে অর্ডার করুন, ব্যালেন্স অ্যাড করুন</p>
+      </div>
+    </div>
+    <button onclick="showLoginPage('login')" class="cta-btn relative"><i class="fa-solid fa-right-to-bracket mr-2"></i>Login..!</button>
+    <button onclick="showLoginPage('register')" class="cta-btn ghost relative"><i class="fa-solid fa-user-plus mr-2"></i>Open A New Account</button>
+  </div>
+
+  <div id="profileLoggedIn" class="hidden rounded-3xl p-5 text-white relative overflow-hidden" style="background:var(--ink)">
+    <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full" style="background:var(--flag)"></div>
+    <div class="relative flex items-center gap-4">
+      <div class="relative shrink-0"><div id="profileAvatar" class="w-16 h-16 rounded-2xl disp font-extrabold text-2xl flex items-center justify-center overflow-hidden" style="background:var(--mint);color:var(--ink)">U</div><button class="av-cam" onclick="document.getElementById('avatarFile').click()" aria-label="প্রোফাইল ছবি দিন"><i class="fa-solid fa-camera"></i></button><input id="avatarFile" type="file" accept="image/*" class="hidden"></div>
+      <div class="min-w-0">
+        <h4 class="font-bold text-xl truncate" id="profileName">-</h4>
+        <p class="text-green-200 text-sm" id="profilePhone">-</p>
+        <p class="text-[11px] text-green-300 mt-0.5">ID: <span id="profileId">-</span></p>
+      </div>
+    </div>
+    <div class="relative mt-4 flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3">
+      <div><p class="text-xs text-green-200">Current Balance</p><p class="disp text-2xl font-bold"><span class="tk">টাকা</span><span id="profileBalance">0.00</span></p></div>
+      <button onclick="openDeposit()" class="btn-sm btn-red">Add Money</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-3 text-center">
+    <div class="card p-3"><p class="disp text-2xl font-bold" id="stOrders">0</p><p class="lbl">Orders</p></div>
+    <div class="card p-3"><p class="disp text-2xl font-bold" style="color:#0b7a4f" id="stDone">0</p><p class="lbl">Done</p></div>
+    <div class="card p-3"><p class="disp text-2xl font-bold" id="stSpent"><span class="tk">টাকা</span>0</p><p class="lbl">Spent</p></div>
+  </div>
+
+  <div class="card px-4 py-1">
+    <button class="row" onclick="openEditProfile()"><i class="l fa-solid fa-pen"></i><span class="flex-1">প্রোফাইল এডিট</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+    <button class="row" onclick="switchBottomTab('orders')"><i class="l fa-solid fa-download"></i><span class="flex-1">আমার ফাইল ডাউনলোড</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+    <button class="row" onclick="openDeposit()"><i class="l fa-solid fa-wallet"></i><span class="flex-1">টাকা ডিপোজিট</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+    <button class="row" onclick="shareApp()"><i class="l fa-solid fa-share-nodes"></i><span class="flex-1">অ্যাপ শেয়ার করুন</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+    <a class="row" id="supportLink" href="#" target="_blank"><i class="l" id="supportIcon"><i class="fa-brands fa-whatsapp"></i></i><span class="flex-1" id="supportLabel">সাপোর্ট</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></a>
+  </div>
+
+  <div>
+    <h3 class="font-bold text-lg mb-2">Deposit History..!</h3>
+    <div id="depositHistory" class="space-y-2"><p class="text-gray-400 text-sm text-center py-4">কোনো ডিপোজিট নেই</p></div>
+  </div>
+
+  <button id="logoutBtn" onclick="askLogout()" class="btn hidden" style="background:#fff;color:var(--flag);border:2px solid var(--flag)"><i class="fa-solid fa-right-from-bracket mr-2"></i>Logout</button>
+  <p class="text-center text-xs text-gray-400">Info-Uddokta v4.0</p>
+</section>
+</main>
+
+<a id="whatsappBtn" href="#" target="_blank" class="wa" aria-label="Support"><i class="fa-brands fa-whatsapp"></i></a>
+
+<nav class="dock">
+  <button onclick="switchBottomTab('home')" id="nav-home" class="on"><i class="fa-solid fa-house"></i>Home</button>
+  <button onclick="switchBottomTab('orders')" id="nav-orders"><i class="fa-solid fa-receipt"></i>Orders</button>
+  <button onclick="scrollToServices()" class="mid" aria-label="Services"><i class="fa-solid fa-bag-shopping"></i></button>
+  <button onclick="openDeposit()" id="nav-addmoney"><i class="fa-solid fa-wallet"></i>Add Money</button>
+  <button onclick="switchBottomTab('profile')" id="nav-profile"><i class="fa-solid fa-user"></i>Profile</button>
+</nav>
+
+<!-- DRAWER -->
+<div id="drawer" class="fixed inset-0 sheet-bg z-[90] hidden">
+  <aside class="drawer-l galaxy mr-auto w-[82%] max-w-xs flex flex-col">
+    <div class="gx-head">
+      <div class="gx-user" id="gxUser"></div>
+      <button onclick="closeSheet('drawer')" class="gx-x" aria-label="বন্ধ"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="menuList" class="gx-list overflow-y-auto flex-1"></div>
+    <div class="gx-foot">✦ INFO-UDDOKTA ✦</div>
+  </aside>
+</div>
+
+<!-- INFO SHEET -->
+<div id="infoSheet" class="fixed inset-0 sheet-bg z-[95] hidden items-end">
+  <div class="sheet bg-white w-full p-6 pb-8 max-h-[85vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-3"><h3 class="font-bold text-xl" id="infoTitle"></h3><button onclick="closeSheet('infoSheet')"><i class="fa-solid fa-xmark text-xl text-gray-400"></i></button></div>
+    <img id="infoImg" class="w-full rounded-2xl mb-3 hidden" alt="">
+    <p id="infoText" class="text-sm leading-relaxed whitespace-pre-line"></p>
+  </div>
+</div>
+
+<!-- ORDER SHEET -->
+<div id="orderModal" class="fixed inset-0 sheet-bg z-[60] hidden items-end">
+  <div class="sheet om-sheet w-full max-h-[92vh] overflow-y-auto">
+    <div class="om-grab"></div>
+    <div class="om-head">
+      <div class="om-ic"><img id="omLogo" alt=""></div>
+      <div class="flex-1"><h3>অর্ডার কনফার্ম করুন</h3><p>নিচের তথ্য দিন, বাকিটা আমরা দেখছি</p></div>
+      <button class="om-x" onclick="closeSheet('orderModal')" aria-label="বন্ধ"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="om-svc">
+      <img id="modalServiceImg" alt="">
+      <div class="flex-1 min-w-0"><p class="om-lbl">সার্ভিস</p><p class="om-title" id="modalServiceTitle">-</p></div>
+      <div class="om-price disp" id="modalServicePrice"><span class="tk">টাকা</span>0</div>
+    </div>
+    <div id="closedBox" class="om-closed hidden"></div>
+    <div id="loginWarnBox" class="om-warn hidden"><i class="fa-solid fa-lock mr-1"></i> অর্ডার করতে হলে আগে Login..!।<button onclick="closeSheet('orderModal');showLoginPage('login')">লগইন</button></div>
+    <div id="orderFieldsBox"></div>
+    <div class="om-bal" id="modalBalRow"><span><i class="fa-solid fa-wallet mr-1"></i> আপনার ব্যালেন্স</span><b id="modalBal">টাকা0</b></div>
+    <div class="om-actions">
+      <button class="om-cancel" onclick="closeSheet('orderModal')">বাতিল</button>
+      <button onclick="confirmOrder()" class="om-confirm" id="confirmOrderBtn"><i class="fa-solid fa-circle-check mr-1"></i> Confirm Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFILE -->
+<div id="editModal" class="fixed inset-0 sheet-bg z-[60] hidden items-end">
+  <div class="sheet bg-white w-full p-6 pb-8">
+    <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl">প্রোফাইল এডিট</h3><button onclick="closeSheet('editModal')"><i class="fa-solid fa-xmark text-xl text-gray-400"></i></button></div>
+    <label class="lbl">নাম</label><input id="editName" class="inp mb-3">
+    <label class="lbl">ফোন</label><input id="editPhone" type="tel" class="inp mb-4">
+    <button onclick="saveProfile()" class="btn">Save Changes</button>
+  </div>
+</div>
+
+<!-- DEPOSIT PAGE -->
+<div id="depositPage" class="fixed inset-0 z-[80] hidden overflow-y-auto" style="background:var(--bg)">
+  <div class="text-white px-4 pb-16 relative overflow-hidden" style="background:var(--ink);padding-top:calc(env(safe-area-inset-top,0px) + 16px)">
+    <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full" style="background:var(--flag)"></div>
+    <div class="relative flex items-center gap-3">
+      <button onclick="closeDeposit()" class="w-10 h-10 rounded-xl bg-white/10" aria-label="ফিরে যান"><i class="fa-solid fa-arrow-left"></i></button>
+      <h2 class="disp font-bold text-xl up flex-1">Add Money</h2>
+      <span class="text-xs rounded-full px-3 py-1 font-bold" style="background:var(--gold);color:var(--ink)"><span class="tk">টাকা</span><span id="depBal">0.00</span></span>
+    </div>
+    <p class="relative text-sm text-green-100 mt-4">Only Send Money, টাকা পাঠান, তারপর ট্রানজেকশন আইডি জমা দিন।</p>
+  </div>
+  <div class="px-4 -mt-10 pb-12 space-y-4 relative">
+    <div class="card p-4">
+      <p class="lbl mb-2">১. পেমেন্ট মাধ্যম</p>
+      <div id="methodGrid" class="grid grid-cols-2 gap-2"></div>
+    </div>
+    <div class="card p-4" id="payInfo"></div>
+    <div class="card p-4">
+      <p class="lbl mb-2">২. পরিমাণ (সর্বনিম্ন ২০০টাকা)</p>
+      <div class="flex gap-2 flex-wrap mb-1">
+        <button class="chip" data-amt="200">টাকা200</button><button class="chip" data-amt="500">টাকা500</button>
+        <button class="chip" data-amt="1000">টাকা1000</button><button class="chip" data-amt="2000">টাকা2000</button>
+      </div>
+      <input id="addMoneyAmount" type="number" inputmode="decimal" min="200" placeholder="টাকা পরিমাণ লিখুন (মিনিমাম ২০০)" class="inp">
+    </div>
+    <div class="card p-4">
+      <p class="lbl mb-2">৩. পেমেন্টের তথ্য</p>
+      <input id="senderNum" type="tel" placeholder="যে নাম্বার থেকে পাঠিয়েছেন" class="inp mb-2">
+      <input id="trxId" type="text" placeholder="Transaction ID (TrxID)" class="inp" style="text-transform:uppercase">
+    </div>
+    <div class="rounded-2xl p-4 flex items-start gap-3" style="background:#fff1f2;border:1.5px solid #fecdd3">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white" style="background:var(--flag)"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <p class="text-sm font-semibold leading-snug" style="color:#9f1239">সতর্কতা: ভুল ট্রানজেকশন আইডি দিলে আপনার একাউন্ট পারমানান্টভাবে ব্যান করা হতে পারে...!</p>
+    </div>
+    <button onclick="requestAddMoney()" class="btn btn-red">Submit Request</button>
+    <p class="text-center text-xs text-gray-500">BANGLADESH</p>
+  </div>
+</div>
+
+</div><!-- /appRoot -->
+
+<!-- ================= FULL-PAGE IMAGE VIEWER ================= -->
+<div id="viewer" class="viewer">
+  <div class="v-top">
+    <button class="v-btn" onclick="closeViewer()" aria-label="বন্ধ"><i class="fa-solid fa-xmark"></i></button>
+    <span class="v-title" id="vTitle"></span>
+    <button class="v-btn" onclick="downloadCurrentViewer()" aria-label="ডাউনলোড"><i class="fa-solid fa-download"></i></button>
+  </div>
+  <div class="v-stage" id="vStage">
+    <img id="vImg" src="" alt="">
+  </div>
+  <p class="v-hint">দুই আঙুলে জুম করুন • ডাবল ট্যাপে জুম • ড্র্যাগ করে সরান</p>
+  <div class="v-bottom">
+    <button class="v-zoom-btn" onclick="zoomBy(-0.5)" aria-label="ছোট"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+    <button class="v-dl" onclick="downloadCurrentViewer()"><i class="fa-solid fa-download mr-1"></i> HD</button>
+    <button class="v-dl pdf" onclick="downloadViewerPdf()"><i class="fa-solid fa-file-pdf mr-1"></i> PDF</button>
+    <button class="v-zoom-btn" onclick="zoomBy(0.5)" aria-label="বড়"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+  </div>
+</div>
+
+<!-- ================= PREMIUM LOGOUT MODAL ================= -->
+<div id="logoutModal" class="logout-modal">
+  <div class="lm-card">
+    <div class="lm-top-brand">
+      <img id="logoutLogo" src="" alt="">
+      <span id="logoutBrandName">INFO-UDDOKTA</span>
+    </div>
+    <div class="lm-icon-wrap">
+      <span class="lm-ring"></span>
+      <div class="lm-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+    </div>
+    <h3>লগআউট করবেন?</h3>
+    <div class="lm-divider"></div>
+    <p>আপনি কি নিশ্চিত লগআউট করতে চান?<br>পরে আবার নাম্বার ও পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p>
+    <div class="lm-actions">
+      <button class="lm-cancel" onclick="closeLogoutModal()">না</button>
+      <button class="lm-ok" onclick="confirmLogout()">হ্যাঁ, লগআউট</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 text-white px-5 py-2.5 rounded-full text-sm font-medium shadow-lg z-[400] hidden text-center max-w-[90%]" style="background:var(--ink)"></div>
+
+<!-- স্ক্রিপ্টগুলো এই ক্রমেই চলবে (ক্রম বদলাবেন না) -->
+<script type="module" src="firebase.js"></script>
+<script defer src="core.js"></script>
+<script defer src="auth.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="data.js"></script>
+<script defer src="orders.js"></script>
+<script defer src="viewer.js"></script>
+<script defer src="deposit.js"></script>
+<script defer src="back.js"></script>
+<script defer src="boot.js"></script>
+</body>
+</html>

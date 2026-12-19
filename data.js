@@ -26,7 +26,7 @@ function attachPublicListeners() {
     $('logoutBrandName').innerText = appName;
     const logo = (d.logo || '').trim();
     $('stickyLogo').src = logo || DEFAULT_LOGO;
-    $('loginLogoWrap').innerHTML = `<img src="${esc(logo || DEFAULT_AUTH_LOGO)}" alt="App Logo">`;
+    $('loginLogoWrap').innerHTML = `<img src="${esc(logo || DEFAULT_AUTH_LOGO)}" alt="App Logo" onerror="this.onerror=null;this.src=DEFAULT_LOGO">`;
     try { localStorage.setItem('iu_brand', JSON.stringify({ appName, logo })); } catch (e) {}
     splashMark('s');
   }, () => splashMark('s'));
@@ -88,11 +88,11 @@ function renderServices() {
   const keys = Object.keys(servicesMap).filter(k => !searchQ || String(servicesMap[k].title || '').toLowerCase().includes(searchQ));
   if (!keys.length) { box.innerHTML = '<p class="text-gray-400 text-sm py-4 col-span-2">কোনো সার্ভিস পাওয়া যায়নি।</p>'; return; }
   box.innerHTML = keys.map(k => `
-    <div class="svc cursor-pointer" data-key="${esc(k)}">
+    <div class="svc cursor-pointer${isClosed(servicesMap[k]) ? ' closed' : ''}" data-key="${esc(k)}">
       <img src="${esc(servicesMap[k].image || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')}" alt="">
       <span class="tag disp">${TK}${(Number(servicesMap[k].price) || 0).toFixed(0)}</span>
       <div class="p-3 pr-12 min-h-[64px]"><h4 class="font-semibold text-sm leading-snug line-clamp-2">${esc(servicesMap[k].title || 'সার্ভিস')}</h4></div>
-      <span class="go"><i class="fa-solid fa-arrow-right"></i></span>
+      ${isClosed(servicesMap[k]) ? '<div class="svc-off"><i class="fa-solid fa-lock"></i><b>এই মুহূর্তে বন্ধ আছে</b></div>' : '<span class="go"><i class="fa-solid fa-arrow-right"></i></span>'}
     </div>`).join('');
 }
 

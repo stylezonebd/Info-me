@@ -1,8 +1,9 @@
-// একবার নিজের কম্পিউটারে চালান:  node extract-assets.js আপনার-পুরনো-ফাইল.html
-// এটা পুরনো ফাইল থেকে logo.jpg ও banner.webp বের করে দেবে।
+// ঐচ্ছিক (নিজের কম্পিউটারে একবার চালান): পুরনো ফাইল থেকে ছবি বের করে দেয়
+//   node extract-assets.js landing পুরনো-ল্যান্ডিং.html     -> banner.jpg
+//   node extract-assets.js app পুরনো-অ্যাপ.html               -> banner.webp (ডিফল্ট স্লাইডার ব্যানার)
 const fs = require('fs');
-const src = fs.readFileSync(process.argv[2] || 'original.html', 'utf8');
-const j = src.match(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/);
-const w = src.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/);
-if (j) { fs.writeFileSync('logo.jpg', Buffer.from(j[1], 'base64')); console.log('logo.jpg তৈরি'); } else console.log('logo পাওয়া যায়নি');
-if (w) { fs.writeFileSync('banner.webp', Buffer.from(w[1], 'base64')); console.log('banner.webp তৈরি'); } else console.log('banner পাওয়া যায়নি');
+const [kind, file] = process.argv.slice(2);
+const src = fs.readFileSync(file, 'utf8');
+const grab = (re, out) => { const m = src.match(re); if (m) { fs.writeFileSync(out, Buffer.from(m[1], 'base64')); console.log(out + ' তৈরি'); } else console.log(out + ' পাওয়া যায়নি'); };
+if (kind === 'landing') grab(/data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/, 'banner.jpg');
+if (kind === 'app') grab(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/, 'banner.webp');

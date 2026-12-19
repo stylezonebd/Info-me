@@ -42,6 +42,7 @@ $('menuList').addEventListener('click', e => {
 $('servicesContainer').addEventListener('click', e => {
   const c = e.target.closest('.svc[data-key]'); if (!c) return;
   const s = servicesMap[c.dataset.key]; if (!s) return;
+  if (isClosed(s)) { showToast(closedText(s)); return; }
   openOrderModal(c.dataset.key, s);
 });
 
@@ -115,6 +116,10 @@ window.confirmOrder = async () => {
     if (!val) return showToast(`"${inp.dataset.label}" পূরণ করুন`);
     fieldsData[inp.dataset.label] = val;
   }
+  try {
+    const sv = (await get(ref(db, 'services/' + selService.key))).val();
+    if (isClosed(sv)) { closeSheet('orderModal'); showToast(closedText(sv)); return; }
+  } catch (e) {}
   const price = Number(selService.price || 0);
   const u = (await get(ref(db, 'users/' + CURRENT_USER_KEY))).val();
   if (!u || (u.balance || 0) < price) return showToast('পর্যাপ্ত ব্যালেন্স নেই! টাকা অ্যাড করুন।');

@@ -3,7 +3,7 @@
 attachPublicListeners();
 try {
   const b = JSON.parse(localStorage.getItem('iu_brand') || 'null');
-  if (b) { if (b.appName) { $('stickyName').innerText = b.appName; $('loginBrandName').innerText = b.appName; $('logoutBrandName').innerText = b.appName; } if (b.logo) { $('stickyLogo').src = b.logo; $('loginLogoWrap').innerHTML = `<img src="${esc(b.logo)}" alt="App Logo">`; } }
+  if (b) { if (b.appName) { $('stickyName').innerText = b.appName; $('loginBrandName').innerText = b.appName; $('logoutBrandName').innerText = b.appName; } if (b.logo) { $('stickyLogo').src = b.logo; $('loginLogoWrap').innerHTML = `<img src="${esc(b.logo)}" alt="App Logo" onerror="this.onerror=null;this.src=DEFAULT_LOGO">`; } }
   const c = JSON.parse(localStorage.getItem('iu_services') || 'null');
   if (c && typeof c === 'object' && Object.keys(c).length) { servicesMap = c; renderServices(); hideSplash(); }
 } catch (e) {}

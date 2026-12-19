@@ -212,3 +212,11 @@
 .om-ic{background:#fff;padding:0;overflow:hidden;border:1px solid #dcebe3;box-shadow:0 10px 20px -8px rgba(4,38,28,.45)}
 .om-ic img{width:100%;height:100%;object-fit:cover}
 .gx-user{cursor:pointer}
+
+/* ===== সার্ভিস সাময়িক বন্ধ ===== */
+.svc.closed img{filter:grayscale(1) brightness(.8)}
+.svc.closed .tag{filter:grayscale(.6);opacity:.8}
+.svc.closed h4{color:#6b7f75}
+.svc-off{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff;font-size:11px;font-weight:700;line-height:1.3;text-align:center}
+.svc.closed::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);pointer-events:none}
+.svc.closed .svc-off{z-index:2}

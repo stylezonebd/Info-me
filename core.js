@@ -8,7 +8,7 @@ function notify(kind, id) {
 }
 
 const DEFAULT_LOGO = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='32' fill='#000'/><circle cx='100' cy='60' r='34' fill='#fff'/><rect x='68' y='58' width='64' height='36' rx='18' fill='#000'/><path d='M40 130 Q100 92 160 130 L150 175 Q100 160 50 175 Z' fill='#fff'/><rect x='62' y='120' width='76' height='50' rx='6' fill='#000'/><rect x='55' y='168' width='90' height='10' rx='4' fill='#fff'/></svg>`)));
-const DEFAULT_AUTH_LOGO = 'logo.jpg';
+const DEFAULT_AUTH_LOGO = 'logo.svg';
 const FIXED_DEFAULT_BANNER = 'banner.webp';
 
 // ============ BASIC ============
@@ -101,6 +101,10 @@ window.hardLogout = () => {
   CURRENT_USER_KEY = '';
   location.reload();
 };
+
+// ============ সার্ভিস সাময়িক বন্ধ (অ্যাডমিন: services/<key>/closed = true) ============
+const isClosed = s => !!s && (s.closed === true || s.closed === 'true' || s.disabled === true);
+const closedText = s => ((s && s.closedMessage) || '').trim() || 'এই মুহূর্তে সার্ভিসটি বন্ধ আছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।';
 
 // ============ BANNED ============
 function isBanned(u) { return u && u.banned === true; }
